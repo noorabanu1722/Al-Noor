@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AL NOOR Henna Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17130f;
+    --ink-2: #251d17;
+    --ink-3: #39291f;
+    --ink-4: #514034;
+    --cream: #f7f1e7;
+    --gold: #c8a45c;
+    --muted: #afa397;
+    --muted-dark: #665244;
+    --pad: 72px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .eyebrow {
+    font-weight: 600; font-size: 11px; letter-spacing: 2px;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .serif { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 13px 20px; font-weight: 600; font-size: 13px;
+    border: 1px solid transparent; cursor: pointer; font-family: inherit;
+  }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-outline { border-color: var(--gold); color: var(--cream); background: transparent; }
+
+  /* Header */
+  .announce {
+    background: var(--ink-2); text-align: center;
+    padding: 9px 10px;
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 19px var(--pad); border-bottom: 1px solid var(--ink-4);
+  }
+  .wordmark .name {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 28px;
+    letter-spacing: 2.8px; line-height: 1.1;
+  }
+  .wordmark .sub {
+    font-weight: 600; font-size: 8px; color: var(--gold);
+    letter-spacing: 3px; display: block; margin-top: 2px;
+  }
+  .nav-links { display: flex; gap: 29px; font-weight: 600; font-size: 14px; }
+  .nav-links .current { color: var(--gold); }
+  .nav-right { display: flex; gap: 20px; font-weight: 600; font-size: 13px; }
+  .nav-right .muted { color: var(--muted); }
+  .nav-right .gold { color: var(--gold); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 620px 1fr; min-height: 600px; }
+  .hero-copy {
+    display: flex; flex-direction: column; justify-content: center; gap: 20px;
+    padding: 65px var(--pad);
+  }
+  .hero h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 62px; line-height: 68px; }
+  .hero h1 em { display: block; font-style: italic; color: var(--gold); font-size: 54px; line-height: 59px; }
+  .hero p { color: var(--muted); font-size: 17px; line-height: 25px; max-width: 410px; }
+  .hero-links { display: flex; gap: 10px; }
+  .hero-photo { position: relative; overflow: hidden; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-label {
+    position: absolute; left: 18px; bottom: 48px;
+    background: var(--ink-2); padding: 9px 13px; color: var(--gold);
+  }
+
+  /* Shortcuts bar */
+  .shortcuts {
+    background: var(--ink-2); display: flex; justify-content: space-between;
+    padding: 23px var(--pad); font-weight: 600; font-size: 13px;
+  }
+
+  /* Section base */
+  section { padding: 76px var(--pad); }
+  .section-head { display: flex; flex-direction: column; gap: 9px; margin-bottom: 26px; }
+  .section-head h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 53px; line-height: 58px; }
+
+  /* Products */
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .product { background: var(--cream); color: var(--ink-3); }
+  .product img { width: 100%; height: 252px; object-fit: cover; }
+  .product-info { padding: 20px; display: flex; flex-direction: column; gap: 7px; }
+  .product-info .eyebrow { color: var(--ink-3); }
+  .product-info h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 25px; line-height: 28px; }
+  .product-row { display: flex; justify-content: space-between; font-weight: 600; margin-top: 4px; }
+  .product-row .price { font-size: 14px; }
+  .product-row .view { font-size: 12px; }
+  .collection-cta { margin-top: 26px; }
+
+  /* Feature bands */
+  .feature { display: grid; grid-template-columns: 650px 1fr; min-height: 460px; }
+  .feature img { width: 100%; height: 100%; object-fit: cover; }
+  .feature-copy {
+    display: flex; flex-direction: column; justify-content: center; gap: 15px;
+    padding: 58px 64px;
+  }
+  .feature-copy h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 54px; line-height: 59px; }
+  .feature-copy p { font-size: 15px; line-height: 22px; max-width: 600px; }
+  .feature.light { background: var(--cream); color: var(--ink-3); }
+  .feature.light .eyebrow { color: var(--ink-3); }
+  .feature.light .feature-copy p { color: var(--ink-3); }
+  .feature.dark { background: var(--ink-2); }
+  .feature.dark .feature-copy p { color: var(--muted); }
+
+  /* Studio */
+  .studio { background: var(--ink-2); }
+  .studio h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 62px; line-height: 68px; }
+  .studio p { color: var(--muted); font-size: 17px; line-height: 25px; max-width: 690px; margin: 10px 0 22px; }
+
+  /* Booking + audit + form */
+  .booking { background: var(--ink-2); }
+  .booking h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 62px; line-height: 68px; }
+  .booking > p { color: var(--muted); font-size: 17px; line-height: 25px; max-width: 690px; margin: 10px 0 22px; }
+  .booking-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+  .lead-form {
+    background: var(--cream); color: var(--ink-3); padding: 32px;
+    max-width: 560px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .lead-form h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 28px; }
+  .lead-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 12px; }
+  .lead-form input {
+    font: inherit; font-weight: 400; font-size: 15px; padding: 12px 14px;
+    border: 1px solid #c9bcaa; background: #fff; color: var(--ink-3);
+  }
+  .lead-form input:focus { border-color: var(--ink-3); outline: none; }
+  .lead-form button { margin-top: 4px; }
+  .lead-form button:disabled { opacity: 0.6; cursor: wait; }
+  .form-status { font-size: 14px; min-height: 20px; }
+  .form-status.ok { color: #2f6b3a; }
+  .form-status.err { color: #8a2d1f; }
+
+  /* Contact cards */
+  .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .card { background: var(--cream); color: var(--ink-3); padding: 20px; display: flex; flex-direction: column; gap: 9px; }
+  .card .value { font-weight: 600; font-size: 20px; }
+  .card .note { font-size: 13px; color: var(--muted-dark); }
+
+  /* Footer */
+  footer { background: var(--ink-2); padding: 50px var(--pad); }
+  .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+  .foot-top p.tagline { color: var(--muted); font-size: 17px; margin-top: 9px; }
+  .foot-cols { display: flex; gap: 72px; }
+  .foot-col { display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  .foot-col .eyebrow { margin-bottom: 2px; }
+  .foot-bottom {
+    margin-top: 30px; border-top: 1px solid var(--ink-4); padding-top: 20px;
+    display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    :root { --pad: 40px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-photo { height: 420px; }
+    .hero-copy { padding: 48px var(--pad); }
+    .feature { grid-template-columns: 1fr; }
+    .feature img { height: 360px; }
+    .foot-cols { gap: 40px; }
+  }
+  @media (max-width: 800px) {
+    :root { --pad: 20px; }
+    .nav { flex-wrap: wrap; gap: 14px; }
+    .nav-links { display: none; }
+    .shortcuts { flex-direction: column; gap: 8px; }
+    .products { grid-template-columns: 1fr; }
+    .section-head h2, .studio h2, .booking h2, .hero h1 { font-size: 40px; line-height: 46px; }
+    .hero h1 em { font-size: 36px; line-height: 40px; }
+    .feature-copy { padding: 36px var(--pad); }
+    .feature-copy h2 { font-size: 36px; line-height: 42px; }
+    .contact-cards { grid-template-columns: 1fr; }
+    .foot-top { flex-direction: column; }
+    .foot-cols { flex-wrap: wrap; }
+    .foot-bottom { flex-direction: column; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce eyebrow">Handcrafted henna / Made for beautiful moments</div>
+
+<header class="nav">
+  <a class="wordmark" href="#top" aria-label="AL NOOR home">
+    <span class="name">AL NOOR</span>
+    <span class="sub">H E N N A &nbsp; S T U D I O</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#top">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#bridal">Bridal</a>
+    <a href="#services">Services</a>
+    <a href="#studio" class="current">Our story</a>
+  </nav>
+  <div class="nav-right">
+    <a class="muted" href="#contact">Track order</a>
+    <a class="gold" href="#contact">Bag</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">01 / The henna studio</p>
+      <h1>Beautiful Henna.<em>Beautiful Moments.</em></h1>
+      <p>Henna for the rituals you keep, the celebrations you share, and the little moments worth making beautiful.</p>
+      <div class="hero-links">
+        <a class="btn btn-gold" href="#shop">Shop henna &nbsp;↗</a>
+        <a class="btn btn-outline" href="#bridal">Explore bridal</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img alt="Hands decorated with intricate henna, beside white jasmine flowers"
+           src="https://www.figma.com/api/mcp/asset/78b4a75f-73e7-4f7c-925f-a99ea33a2294/95c4e38e921e6021.png">
+      <span class="photo-label eyebrow">The art of mehendi</span>
+    </div>
+  </div>
+
+  <!-- Shortcuts -->
+  <div class="shortcuts">
+    <span>01 / Everyday &amp; occasion henna</span>
+    <span>02 / Bridal sets &amp; studio services</span>
+    <span>03 / Order support on WhatsApp</span>
+  </div>
+
+  <!-- Collection -->
+  <section id="shop">
+    <div class="section-head">
+      <p class="eyebrow">02 / The henna edit</p>
+      <h2>Find your henna ritual</h2>
+    </div>
+    <div class="products">
+      <article class="product">
+        <img alt="Three henna cones beside dried flowers" src="https://www.figma.com/api/mcp/asset/78b4a75f-73e7-4f7c-925f-a99ea33a2294/bad32427fb4c9e4a.png">
+        <div class="product-info">
+          <p class="eyebrow">3-cone set</p>
+          <h3>Signature Henna Cones</h3>
+          <div class="product-row"><span class="price">₹349</span><a class="view" href="#shop">View ↗</a></div>
+        </div>
+      </article>
+      <article class="product">
+        <img alt="Bridal henna ritual set with cones and fabric" src="https://www.figma.com/api/mcp/asset/78b4a75f-73e7-4f7c-925f-a99ea33a2294/3b477f91a36f1c61.png">
+        <div class="product-info">
+          <p class="eyebrow">Bridal combo</p>
+          <h3>Bridal Mehendi Ritual Set</h3>
+          <div class="product-row"><span class="price">₹1,290</span><a class="view" href="#shop">View ↗</a></div>
+        </div>
+      </article>
+      <article class="product">
+        <img alt="Bowl of finely sifted henna powder" src="https://www.figma.com/api/mcp/asset/78b4a75f-73e7-4f7c-925f-a99ea33a2294/e4cf5179722adec9.png">
+        <div class="product-info">
+          <p class="eyebrow">100 g pouch</p>
+          <h3>Finely Sifted Henna Powder</h3>
+          <div class="product-row"><span class="price">₹499</span><a class="view" href="#shop">View ↗</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="collection-cta">
+      <a class="btn btn-outline" href="#shop">Shop the collection &nbsp;↗</a>
+    </div>
+  </section>
+
+  <!-- Bridal feature -->
+  <div class="feature light" id="bridal">
+    <img alt="Hands decorated with bridal henna and gold bangles"
+         src="https://www.figma.com/api/mcp/asset/78b4a75f-73e7-4f7c-925f-a99ea33a2294/2a6ace7f26762d47.png">
+    <div class="feature-copy">
+      <p class="eyebrow">03 / The bridal edit</p>
+      <h2>Made for your mehendi day</h2>
+      <p>Explore bridal sets for getting ready together, gifting, and the moments you’ll want to remember.</p>
+      <div><a class="btn btn-gold" href="#bridal">Explore bridal &nbsp;↗</a></div>
+    </div>
+  </div>
+
+  <!-- Services feature -->
+  <div class="feature dark" id="services">
+    <img alt="Artist applying henna to a hand with a cone" src="https://www.figma.com/api/mcp/asset/78b4a75f-73e7-4f7c-925f-a99ea33a2294/2aea4d6d5d558753.png">
+    <div class="feature-copy">
+      <p class="eyebrow">04 / At the studio</p>
+      <h2>Henna, made personal</h2>
+      <p>From wedding celebrations to intimate gatherings, tell us your occasion and we’ll help you find the right service.</p>
+      <div><a class="btn btn-gold" href="#services">Explore services &nbsp;↗</a></div>
+    </div>
+  </div>
+
+  <!-- Studio -->
+  <section class="studio" id="studio">
+    <p class="eyebrow">05 / The studio</p>
+    <h2>Tradition, worn beautifully</h2>
+    <p>AL NOOR brings henna products and artistry together for everyday rituals and life’s biggest celebrations.</p>
+    <a class="btn btn-outline" href="#studio">Meet AL NOOR &nbsp;↗</a>
+  </section>
+
+  <!-- Booking, audit CTA and lead form (placement is a guess; see notes) -->
+  <section class="booking" id="booking">
+    <p class="eyebrow">Book your date</p>
+    <h2>Let’s plan your mehendi</h2>
+    <p>Message +91 6382939648 with your date, city, occasion and approximate guest count. The studio will confirm availability and pricing.</p>
+
+    <div class="booking-actions">
+      <a class="btn btn-gold" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Free audit for ₹1 &nbsp;↗</a>
+      <a class="btn btn-outline" href="https://wa.me/916382939648" target="_blank" rel="noopener">WhatsApp the studio &nbsp;↗</a>
+    </div>
+
+    <form class="lead-form" id="leadForm" novalidate>
+      <h3>Tell us how to reach you</h3>
+      <label>Name
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </label>
+      <label>Phone
+        <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+      </label>
+      <button class="btn btn-gold" type="submit" id="submitBtn">Send my details</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="contact-cards" id="contact">
+      <div class="card">
+        <p class="eyebrow">WhatsApp</p>
+        <p class="value">+91 6382939648</p>
+        <p class="note">Product questions, orders and bookings</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Email</p>
+        <p class="value">thahamd46@gmail.com</p>
+        <p class="note">Detailed enquiries and order support</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-top">
+    <div>
+      <a class="wordmark" href="#top">
+        <span class="name">AL NOOR</span>
+        <span class="sub">H E N N A &nbsp; S T U D I O</span>
+      </a>
+      <p class="tagline">Beautiful Henna. Beautiful Moments.</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="eyebrow">Explore</p>
+        <a href="#shop">Shop henna</a>
+        <a href="#bridal">Bridal collection</a>
+        <a href="#services">Henna services</a>
+      </div>
+      <div class="foot-col">
+        <p class="eyebrow">Assistance</p>
+        <a href="#contact">Track order</a>
+        <a href="https://wa.me/916382939648" target="_blank" rel="noopener">WhatsApp us</a>
+        <a href="#contact">Contact studio</a>
+      </div>
+      <div class="foot-col">
+        <p class="eyebrow">Say hello</p>
+        <span>+91 6382939648</span>
+        <span>thahamd46@gmail.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© AL NOOR Henna Studio</span>
+    <span>India / INR ₹</span>
+  </div>
+</footer>
+
+<script>
+  // Apps Script Web app URL (deployment ends in /exec)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1jvFs8iupq6DRLJs8Qb2hRRCBuPaXFaJ9AacGYUVcMEUlpFAh2t42P92yV21zy90mAw/exec";
+
+  const form = document.getElementById("leadForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const status = document.getElementById("formStatus");
+
+  function showSuccess() {
+    status.className = "form-status ok";
+    status.textContent = "Thank you. We have your details and will be in touch.";
+    form.reset();
+    submitBtn.disabled = false;
+  }
+
+  function showError() {
+    // No visible error message. Re-enable the button so the visitor can retry.
+    status.className = "form-status";
+    status.textContent = "";
+    submitBtn.disabled = false;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email || !phone) {
+      status.className = "form-status err";
+      status.textContent = "Please fill in name, email and phone.";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    status.className = "form-status";
+    status.textContent = "Sending…";
+
+    // Opaque no-cors GET: the response cannot be read, so success means the request was sent.
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+</body>
+</html>
